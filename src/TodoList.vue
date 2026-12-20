@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { EntityStaticType } from '@aiao/rxdb';
-import { useFindAll, useRxDB } from '@aiao/rxdb-vue';
+import type { EntityStaticType } from '@aiao/rx';
+import { useFindAll, useAiaoRx } from '@aiao/rx-vue';
 import { Todo } from './todo';
 
 type Filter = 'all' | 'active' | 'completed';
 
 const FILTERS: Filter[] = ['all', 'active', 'completed'];
 
-const rxdb = useRxDB();
+const rx = useAiaoRx();
 const title = ref('');
 const filter = ref<Filter>('all');
 
@@ -52,17 +52,17 @@ async function toggleAll() {
   const done = allCompleted.value;
   const targets = todos.value.filter(todo => todo.completed === done);
   for (const todo of targets) todo.completed = !done;
-  await rxdb.entityManager.saveMany(targets);
+  await rx.entityManager.saveMany(targets);
 }
 
 async function clearCompleted() {
-  await rxdb.entityManager.removeMany(completedTodos.value);
+  await rx.entityManager.removeMany(completedTodos.value);
 }
 </script>
 
 <template>
   <main class="todo-app">
-    <h1>RxDB Todo</h1>
+    <h1>AiaoRX Todo</h1>
     <form @submit.prevent="add">
       <input v-model="title" placeholder="What needs to be done?" />
     </form>
