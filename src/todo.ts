@@ -1,5 +1,5 @@
-import { Entity, EntityBase, PropertyType, RxDB, SyncType } from '@aiao/rxdb';
-import { RxDBAdapterWaSqlite, WaSqliteOptions } from '@aiao/rxdb-adapter-wa-sqlite';
+import { Entity, EntityBase, PropertyType, AiaoRx, SyncType } from '@aiao/rx';
+import { AiaoRxAdapterWaSqlite, WaSqliteOptions } from '@aiao/rx-adapter-wa-sqlite';
 import { checkOPFSAvailable } from '@aiao/utils';
 import waSqliteAsync from 'wa-sqlite/dist/wa-sqlite-async.wasm?url';
 import waSqlite from 'wa-sqlite/dist/wa-sqlite.wasm?url';
@@ -16,17 +16,17 @@ export class Todo extends EntityBase {
   completed!: boolean;
 }
 
-let rxdb: RxDB | null = null;
+let rx: AiaoRx | null = null;
 
-export function getRxdb(): RxDB {
-  if (rxdb) return rxdb;
-  rxdb = new RxDB({
+export function getRx(): AiaoRx {
+  if (rx) return rx;
+  rx = new AiaoRx({
     dbName: 'todo',
     entities: [Todo],
     // 跨 Tab 同步默认开启（multiInstance 默认为 true），两个标签页写同一份 IndexedDB 数据会互相推送。
     sync: { local: { adapter: 'wa-sqlite' }, type: SyncType.None }
   });
-  rxdb.adapter('wa-sqlite', async db => {
+  rx.adapter('wa-sqlite', async db => {
     let options: WaSqliteOptions;
     const available = await checkOPFSAvailable();
     if (available) {
@@ -55,8 +55,8 @@ export function getRxdb(): RxDB {
         wasmPath: waSqliteAsync
       };
     }
-    return new RxDBAdapterWaSqlite(db, options);
+    return new AiaoRxAdapterWaSqlite(db, options);
   });
-  rxdb.init();
-  return rxdb;
+  rx.init();
+  return rx;
 }

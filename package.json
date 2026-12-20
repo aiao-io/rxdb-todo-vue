@@ -10,14 +10,14 @@
     "start": "vite --host"
   },
   "dependencies": {
-    "@aiao/rxdb": "^0.0.26",
-    "@aiao/rxdb-adapter-wa-sqlite": "^0.0.26",
-    "@aiao/rxdb-plugin-graph": "^0.0.26",
-    "@aiao/rxdb-vue": "^0.0.26",
-    "@aiao/utils": "^0.0.26",
+    "@aiao/rx": "^0.0.30",
+    "@aiao/rx-adapter-wa-sqlite": "^0.0.30",
+    "@aiao/rx-plugin-graph": "^0.0.30",
+    "@aiao/rx-vue": "^0.0.30",
+    "@aiao/utils": "^0.0.30",
     "comlink": "^4.4.2",
     "rxjs": "^7.8.0",
-    "vue": "^3.5.42",
+    "vue": "^3.5.43",
     "wa-sqlite": "https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994"
   },
   "devDependencies": {
