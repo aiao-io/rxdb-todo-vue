@@ -11,11 +11,11 @@
     "start": "vite --host"
   },
   "dependencies": {
-    "@aiao/rx": "^0.0.30",
-    "@aiao/rx-adapter-wa-sqlite": "^0.0.30",
-    "@aiao/rx-plugin-graph": "^0.0.30",
-    "@aiao/rx-vue": "^0.0.30",
-    "@aiao/utils": "^0.0.30",
+    "@aiao/rx": "^0.0.33",
+    "@aiao/rx-adapter-wa-sqlite": "^0.0.33",
+    "@aiao/rx-plugin-graph": "^0.0.33",
+    "@aiao/rx-vue": "^0.0.33",
+    "@aiao/utils": "^0.0.33",
     "comlink": "^4.4.2",
     "rxjs": "^7.8.0",
     "vue": "^3.5.43",

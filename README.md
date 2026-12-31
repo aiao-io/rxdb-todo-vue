@@ -1,6 +1,6 @@
 # Todo（Vue）
 
-最小可运行的 AiaoRX（`@aiao/rx` 0.0.30） + wa-sqlite Todo 示例，对应 [aiao-io/aiao](https://github.com/aiao-io/aiao) 的入门示例。
+最小可运行的 AiaoRX（`@aiao/rx` 0.0.33） + wa-sqlite Todo 示例，对应 [aiao-io/aiao](https://github.com/aiao-io/aiao) 的入门示例。
 
 - 装饰器实体 `Todo`（一份声明同时生成表、类型与 Repository）
 - wa-sqlite 浏览器内 SQLite（OPFS / IndexedDB 持久化，Worker 运行）
