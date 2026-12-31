@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # aiao-io/aiao 发版前按 ci.yml 与 gate 这两个名字查结果（它的 requirements/downstream-repositories.json），
+  # 改名要两边一起改。
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # 第三方 action 一律钉 commit SHA，不用可变的 tag；尾注写明对应的版本。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      # 和在 StackBlitz 上打开时一样，不用锁文件，按 package.json 现装。
+      - name: Install
+        run: npm install
+      # 仓库不提交锁文件，这次实际装了哪些版本就只留在这里：放回仓库根目录执行 npm ci，能装出同一套依赖。
+      - name: Upload the resolved lockfile
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: error
+      - name: Build
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Browser test
+        run: npm test
+      - name: Upload the trace
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: test-results
+          path: test-results

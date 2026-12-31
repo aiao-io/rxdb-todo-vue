@@ -3,4 +3,5 @@ dist
 .angular
 out-tsc
 package-lock.json
+test-results
 .DS_Store
