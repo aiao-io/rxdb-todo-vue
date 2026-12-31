@@ -16,6 +16,16 @@ npm run dev
 
 从旧版示例升级时，请先备份本地数据，再使用新版本打开数据库。数据库名称仍为 `todo`，已有待办事项由 AiaoRX 的本地迁移保留。升级后的数据库不支持旧版本打开，详见[迁移指南](https://github.com/aiao-io/aiao/blob/v0.0.30/website/docs/migration/package-rename.md)。
 
+## 浏览器测试
+
+用构建产物跑一条用例：新增、完成、删除，刷新后数据还在。
+
+```bash
+npm run build
+npx playwright install chromium
+npm test
+```
+
 ## StackBlitz
 
 https://stackblitz.com/~/github/aiao-io/rxdb-todo-vue
